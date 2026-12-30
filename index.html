@@ -261,14 +261,16 @@ if(D.gaps&&D.gaps.length)
 (function(){
  const c=D.cross||{},top=c.top10||[];
  const allFour=(c.all_four_list||[]).map(s=>`${s.code} ${s.name}`).join('、')||'無';
+ const allFourCodes=new Set((c.all_four_list||[]).map(s=>s.code));
+ const badge=s=>allFourCodes.has(s.code)?' <span style="background:#16a34a;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;white-space:nowrap">四項全過</span>':'';
  const num=(v,d=2,suf='')=>v==null||!isFinite(v)?'缺漏':Number(v).toFixed(d)+suf;
  const sgn=(v,d=2,suf='')=>v==null||!isFinite(v)?'缺漏':(v>0?'+':'')+Number(v).toFixed(d)+suf;
  let h=`<h2 style="font-size:17px;margin:2px 0 6px">交叉檢查前10名個股（資料日 ${c.date||D.date}）</h2>`;
  h+=`<div class="note" style="margin:0 0 8px">119檔熱門題材成分股中，MA5雙斜率朝上 ${c.ma5_up_count==null?'缺漏':c.ma5_up_count} 檔；四項硬門檻全過（營收年增&gt;0%、法人5日淨額&gt;0、本益比≤15、現金殖利率≥4%）${c.all_four_count==null?'缺漏':c.all_four_count} 檔：${allFour}。前10名為綜合排名，非投資建議。</div>`;
  h+='<table><tr><th>排名</th><th>代號 名稱</th><th>題材</th><th>收盤</th><th>營收年增</th><th>法人5日金額</th><th>本益比</th><th>現金殖利率</th></tr>';
- top.forEach(s=>{h+=`<tr class="trow" data-code="${s.code}" title="點選看 ${s.code} ${s.name} 個股內容"><td>${s.rank}</td><td><b>${s.code} ${s.name}</b></td><td>${(s.themes||[]).join('、')}</td><td>${num(s.close)}</td><td>${sgn(s.revenue_yoy,1,'%')}</td><td>${sgn(s.inst5_yi)} 億</td><td>${num(s.pe,1)}</td><td>${num(s.yield_pct)}%</td></tr>`});
+ top.forEach(s=>{h+=`<tr class="trow" data-code="${s.code}" title="點選看 ${s.code} ${s.name} 個股內容"><td>${s.rank}</td><td><b>${s.code} ${s.name}</b>${badge(s)}</td><td>${(s.themes||[]).join('、')}</td><td>${num(s.close)}</td><td>${sgn(s.revenue_yoy,1,'%')}</td><td>${sgn(s.inst5_yi)} 億</td><td>${num(s.pe,1)}</td><td>${num(s.yield_pct)}%</td></tr>`});
  h+='</table><div class="cards">';
- top.forEach(s=>{h+=`<div class="tcard" data-code="${s.code}"><b>${s.rank}. ${s.code} ${s.name}</b>（${(s.themes||[]).join('、')}）<br>收盤 ${num(s.close)}　營收年增 ${sgn(s.revenue_yoy,1,'%')}<br>法人5日 ${sgn(s.inst5_yi)} 億元　本益比 ${num(s.pe,1)}　現金殖利率 ${num(s.yield_pct)}%<br><span style="color:#2563eb">點選看個股內容 →</span></div>`});
+ top.forEach(s=>{h+=`<div class="tcard" data-code="${s.code}"><b>${s.rank}. ${s.code} ${s.name}</b>${badge(s)}（${(s.themes||[]).join('、')}）<br>收盤 ${num(s.close)}　營收年增 ${sgn(s.revenue_yoy,1,'%')}<br>法人5日 ${sgn(s.inst5_yi)} 億元　本益比 ${num(s.pe,1)}　現金殖利率 ${num(s.yield_pct)}%<br><span style="color:#2563eb">點選看個股內容 →</span></div>`});
  h+='</div>';
  if(c.fundamentals_source)h+=`<div class="note">基本面來源：${c.fundamentals_source}</div>`;
  $('top10').innerHTML=h;
