@@ -120,9 +120,10 @@ function draw(){
  if(sel){
   const pts=sel.kind==='theme'?((D.theme_trails[sel.key]||{}).pts||[]):(D.trails[sel.key]||[]);
   let d='',pen=false;
-  pts.forEach(p=>{if(p[1]==null||p[2]==null){pen=false;return}
+  pts.forEach((p,i)=>{if(p[1]==null||p[2]==null){pen=false;return}
    d+=(pen?'L':'M')+X(p[1]).toFixed(1)+' '+Y(p[2]).toFixed(1)+' ';pen=true;
-   g.appendChild(el('circle',{cx:X(p[1]),cy:Y(p[2]),r:2.6,fill:'#9333ea',opacity:.75}));});
+   g.appendChild(el('circle',{cx:X(p[1]),cy:Y(p[2]),r:2.6,fill:'#9333ea',opacity:.75}));
+   if(p[0])g.appendChild(el('text',{x:X(p[1])+4,y:Y(p[2])-4,'font-size':9,fill:'#9333ea','paint-order':'stroke',stroke:'#fff','stroke-width':2.5},p[0]));});
   if(d)g.insertBefore(el('path',{d,fill:'none',stroke:'#9333ea','stroke-width':2.2,'stroke-linejoin':'round'}),g.firstChild.nextSibling);
  }
  list.forEach(p=>{
