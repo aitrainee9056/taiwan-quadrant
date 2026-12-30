@@ -233,15 +233,16 @@ document.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',()=>
  if(b.dataset.z==='in')zoom(.65);else if(b.dataset.z==='out')zoom(1.55);
  else{view=null;draw()}
 }));
-const ptrs=new Map();let lastPinch=null,moved=false;
-svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;svg.setPointerCapture(e.pointerId)});
+const ptrs=new Map();let lastPinch=null,moved=false,downAt=null;
+svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;downAt=[e.clientX,e.clientY]});
 svg.addEventListener('pointermove',e=>{
  if(!ptrs.has(e.pointerId))return;
  const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
  const rect=svg.getBoundingClientRect(),sx=W/rect.width,sy=H/rect.height;
  if(ptrs.size===1){
+  if(!moved&&downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<5)return;
+  if(!moved){moved=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}}
   const dx=(e.clientX-prev[0])*sx,dy=(e.clientY-prev[1])*sy;
-  if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
   const xs=view.x1-view.x0,ys=view.y1-view.y0;
   view.x0-=dx/PW*xs;view.x1-=dx/PW*xs;view.y0+=dy/PH*ys;view.y1+=dy/PH*ys;draw();
  }else if(ptrs.size===2){
