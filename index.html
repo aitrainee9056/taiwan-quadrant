@@ -195,7 +195,7 @@ function drawKline(s){
  const kw=720,kh=300,kl=56,kr=14,kt=24,kb=26,vh=52,pw=kw-kl-kr,ph=kh-kt-kb-vh-8;
  const closes=rows.map(r=>r[4]);
  const ma=n=>closes.map((_,i)=>i<n-1?null:closes.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n);
- const MAS=[[5,'#ea580c'],[20,'#2563eb'],[60,'#16a34a'],[120,'#dc2626'],[240,'#9333ea']]
+ const MAS=[[5,'#ff7f00'],[20,'#2563eb'],[60,'#16a34a'],[120,'#dc2626'],[240,'#9333ea']]
    .map(([n,c])=>({n,c,arr:ma(n)}));
  const disp=rows.slice(-120),off=rows.length-disp.length;
  let hi=Math.max(...disp.map(r=>r[2])),lo=Math.min(...disp.map(r=>r[3]));
